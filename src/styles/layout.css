@@ -1,58 +1,117 @@
+
 /* =========================================================
    BOOKFUN · Layout
-   - Grilla de 12 columnas (canal 24px) para todas las pantallas.
-   - Shell: barra lateral en escritorio; en móvil, barra de marca
-     arriba y barra de pestañas abajo (patrón nativo de apps).
-   - Overlay de grilla (tecla G) para revisar la retícula.
+   - Grilla de 12 columnas.
+   - Navegación superior en todas las pantallas.
+   - Sin sidebar lateral.
    ========================================================= */
-.app { min-height: 100vh; }
+
+.app {
+  min-height: 100vh;
+}
 
 .screen {
   min-height: 100vh;
   animation: fade-up var(--duration-base) var(--ease);
 }
 
+
 /* ---------- Grilla de 12 columnas ---------- */
+
 .grid {
   display: grid;
-  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  grid-template-columns: repeat(
+    var(--grid-columns),
+    minmax(0, 1fr)
+  );
   gap: var(--grid-gutter);
 }
 
-.col-12 { grid-column: span 12; }
-.col-8  { grid-column: span 8; }
-.col-7  { grid-column: span 7; }
-.col-6  { grid-column: span 6; }
-.col-5  { grid-column: span 5; }
-.col-4  { grid-column: span 4; }
-.col-3  { grid-column: span 3; }
+.col-12 {
+  grid-column: span 12;
+}
+
+.col-8 {
+  grid-column: span 8;
+}
+
+.col-7 {
+  grid-column: span 7;
+}
+
+.col-6 {
+  grid-column: span 6;
+}
+
+.col-5 {
+  grid-column: span 5;
+}
+
+.col-4 {
+  grid-column: span 4;
+}
+
+.col-3 {
+  grid-column: span 3;
+}
+
 
 @media (max-width: 1100px) {
-  .col-lg-12 { grid-column: span 12; }
-  .col-lg-6  { grid-column: span 6; }
-  .col-lg-4  { grid-column: span 4; }
+  .col-lg-12 {
+    grid-column: span 12;
+  }
+
+  .col-lg-6 {
+    grid-column: span 6;
+  }
+
+  .col-lg-4 {
+    grid-column: span 4;
+  }
 }
+
 
 @media (max-width: 760px) {
-  .grid { gap: var(--space-4); }
-  .col-md-12 { grid-column: span 12; }
-  .col-md-6  { grid-column: span 6; }
+  .grid {
+    gap: var(--space-4);
+  }
+
+  .col-md-12 {
+    grid-column: span 12;
+  }
+
+  .col-md-6 {
+    grid-column: span 6;
+  }
 }
+
 
 @media (max-width: 520px) {
-  .col-sm-12 { grid-column: span 12; }
+  .col-sm-12 {
+    grid-column: span 12;
+  }
 }
 
-/* Overlay de grilla: se activa con la tecla G (ver utils/gridOverlay.js) */
-.page-container { position: relative; }
+
+/* ---------- Overlay de grilla ---------- */
+
+.page-container {
+  position: relative;
+}
 
 .grid-overlay {
   position: absolute;
   inset: 0;
   z-index: 50;
+
   display: grid;
-  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  grid-template-columns: repeat(
+    var(--grid-columns),
+    minmax(0, 1fr)
+  );
+
   gap: var(--grid-gutter);
+
   pointer-events: none;
 }
 
@@ -66,32 +125,55 @@
   left: 50%;
   bottom: 18px;
   z-index: 60;
+
   transform: translateX(-50%);
+
   padding: 6px 12px;
   border-radius: var(--radius-pill);
+
   background: var(--rosa-500);
   color: #fff;
+
   font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.06em;
+
   pointer-events: none;
 }
 
-/* ---------- Shell con navegación (pantallas internas) ---------- */
+
+/* =========================================================
+   Shell de la aplicación
+   ========================================================= */
+
+/*
+ * IMPORTANTE:
+ * Ya no existe una columna lateral.
+ * Todas las pantallas utilizan la navegación superior.
+ */
+
 .app-shell {
-  display: grid;
-  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  display: block;
+  width: 100%;
   min-height: 100vh;
-  /* pinta la columna de la barra lateral de punta a punta, aunque la barra sea sticky */
-  background: linear-gradient(to right, var(--color-bg-elevated) 0, var(--color-bg-elevated) var(--sidebar-width), transparent var(--sidebar-width));
+
+  background: var(--color-bg);
 }
 
-.app-shell__content { min-width: 0; }
+.app-shell__content {
+  width: 100%;
+  min-width: 0;
+}
 
 .app-shell__main {
+  width: 100%;
   min-width: 0;
-  padding: var(--space-8) clamp(20px, 4vw, 56px) var(--space-16);
+
+  padding: var(--space-8) 0 var(--space-16);
 }
+
+
+/* ---------- Contenedor general ---------- */
 
 .page-container {
   width: 100%;
@@ -99,191 +181,160 @@
   margin: 0 auto;
 }
 
-/* ---------- Barra lateral ---------- */
+
+/* =========================================================
+   Navegación antigua lateral
+   ========================================================= */
+
+/*
+ * Se mantiene el CSS por compatibilidad,
+ * pero el sidebar ya no ocupa espacio.
+ */
+
 .sidebar {
-  position: sticky;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  height: 100vh;
-  padding: var(--space-6) var(--space-4);
-  border-right: 1px solid var(--color-border);
-  background: var(--color-bg-elevated);
+  display: none !important;
 }
 
 .sidebar__brand {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-1) var(--space-2) var(--space-5);
-  border-bottom: 1px solid var(--color-border);
+  display: none;
 }
 
-.sidebar__nav { display: grid; gap: var(--space-1); }
+.sidebar__nav {
+  display: none;
+}
 
 .sidebar__nav-title {
-  margin: 0 var(--space-3) var(--space-2);
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.nav-link {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  width: 100%;
-  min-height: 46px;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
-  color: var(--color-text-muted);
-  font-weight: 600;
-  text-align: left;
-  white-space: nowrap;
-  transition: background var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease);
-}
-
-.nav-link .icon { flex: 0 0 auto; width: 22px; height: 22px; }
-.nav-link:hover { color: var(--color-text); background: var(--color-surface-2); text-decoration: none; }
-
-.nav-link[aria-current="page"] {
-  color: var(--color-text);
-  background: var(--color-primary-soft);
-}
-
-.nav-link[aria-current="page"]::before {
-  content: "";
-  position: absolute;
-  left: -16px;
-  top: 10px;
-  bottom: 10px;
-  width: 4px;
-  border-radius: 4px;
-  background: var(--color-primary-strong);
+  display: none;
 }
 
 .sidebar__footer {
-  display: grid;
-  gap: var(--space-2);
-  margin-top: auto;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border);
+  display: none;
 }
+
+
+/* ---------- Usuario ---------- */
 
 .user-chip {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  width: 100%;
+
+  width: auto;
+
   padding: var(--space-2);
+
   border-radius: var(--radius-md);
+
   color: inherit;
   text-align: left;
 }
-.user-chip:hover { background: var(--color-surface-2); text-decoration: none; }
-.user-chip__name { display: block; font-size: var(--text-sm); font-weight: 700; color: var(--color-text); }
-.user-chip__meta { display: block; color: var(--color-text-muted); font-size: var(--text-xs); }
 
-/* Barra superior de marca (solo móvil) y barra de pestañas */
-.mobile-bar { display: none; }
-.tabbar { display: none; }
+.user-chip:hover {
+  background: var(--color-surface-2);
+  text-decoration: none;
+}
 
-/* ---------- Encabezados ---------- */
+.user-chip__name {
+  display: block;
+
+  font-size: var(--text-sm);
+  font-weight: 700;
+
+  color: var(--color-text);
+}
+
+.user-chip__meta {
+  display: block;
+
+  color: var(--color-text-muted);
+
+  font-size: var(--text-xs);
+}
+
+
+/* =========================================================
+   Elementos móviles antiguos
+   ========================================================= */
+
+.mobile-bar {
+  display: none !important;
+}
+
+.tabbar {
+  display: none !important;
+}
+
+
+/* =========================================================
+   Encabezados
+   ========================================================= */
+
 .page-header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
+
   gap: var(--space-4);
+
   margin-bottom: var(--space-8);
 }
 
-.page-header__title { font-size: var(--text-2xl); }
-.page-header__subtitle { margin-top: var(--space-1); font-size: var(--text-sm); }
+.page-header__title {
+  font-size: var(--text-2xl);
+}
+
+.page-header__subtitle {
+  margin-top: var(--space-1);
+
+  font-size: var(--text-sm);
+}
+
 
 .section-title {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+
   gap: var(--space-4);
+
   margin-bottom: var(--space-4);
 }
-.section-title h2 { font-size: var(--text-xl); }
-.section-title span { color: var(--color-text-muted); font-size: var(--text-sm); }
 
-/* ---------- Responsive: shell ---------- */
+.section-title h2 {
+  font-size: var(--text-xl);
+}
+
+.section-title span {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
 @media (max-width: 960px) {
-  .app-shell { grid-template-columns: 1fr; background: none; }
-  .sidebar { display: none; }
 
-  .mobile-bar {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    height: 60px;
-    padding: 0 var(--space-4);
-    border-bottom: 1px solid var(--color-border);
-    background: color-mix(in srgb, var(--color-bg-elevated) 88%, transparent);
-    backdrop-filter: blur(16px);
-  }
-
-  .mobile-bar__actions { display: flex; align-items: center; gap: var(--space-2); }
-
-  .tabbar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 30;
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
-    height: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
-    padding: 6px var(--space-2) calc(6px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--color-border);
-    background: color-mix(in srgb, var(--color-bg-elevated) 92%, transparent);
-    backdrop-filter: blur(18px);
-  }
-
-  .tab {
-    display: grid;
-    justify-items: center;
-    align-content: center;
-    gap: 3px;
-    border-radius: var(--radius-md);
-    color: var(--color-text-muted);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
-  .tab .icon { width: 24px; height: 24px; }
-  .tab:hover { text-decoration: none; }
-  .tab[aria-current="page"] { color: var(--color-primary-strong); }
-  .tab[aria-current="page"] .tab__pill {
-    background: var(--color-primary-soft);
-  }
-  .tab__pill {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 30px;
-    border-radius: var(--radius-pill);
-    transition: background var(--duration-fast) var(--ease);
+  .app-shell {
+    display: block;
+    width: 100%;
+    background: var(--color-bg);
   }
 
   .app-shell__main {
-    padding: var(--space-5) var(--space-4) calc(var(--tabbar-height) + var(--space-10));
+    width: 100%;
+    padding: var(--space-5) 0 var(--space-10);
   }
+
 }
 
+
 @media (max-width: 560px) {
-  .page-header { flex-direction: column; align-items: flex-start; }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
 }

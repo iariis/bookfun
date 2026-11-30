@@ -1251,3 +1251,357 @@ kbd {
 .alternate--in { animation: fade-up 360ms var(--ease); }
 .alternate__context { margin-bottom: var(--space-3); }
 .modal__actions .chip { align-self: center; margin-left: auto; }
+/* ---------- Menú superior Bookfun ---------- */
+.home__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.home__topbar .topbar__nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  flex: 1;
+}
+
+.home__topbar .nav-link {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.home__topbar .nav-link__label {
+  display: inline;
+}
+
+.home__topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* ---------- Buscador dentro del menú superior ---------- */
+
+.home__topbar-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 560px;
+  min-width: 300px;
+  margin-left: auto;
+}
+
+.home__search-input {
+  position: relative;
+  flex: 1;
+  min-width: 170px;
+}
+
+.home__search-input svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.home__search-input .input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px 0 36px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.home__search-select {
+  width: 115px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.home__search-select--sort {
+  width: 125px;
+}
+
+/* Ajuste general del menú */
+
+.home__topbar {
+  gap: 16px;
+}
+
+.home__topbar .topbar__nav {
+  gap: 18px;
+  flex: 0 0 auto;
+}
+
+.home__topbar-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Pantallas medianas */
+
+@media (max-width: 1200px) {
+  .home__topbar {
+    gap: 10px;
+  }
+
+  .home__topbar .topbar__nav {
+    gap: 10px;
+  }
+
+  .home__topbar-search {
+    min-width: 240px;
+    gap: 5px;
+  }
+
+  .home__search-input {
+    min-width: 120px;
+  }
+
+  .home__search-select {
+    width: 90px;
+  }
+
+  .home__search-select--sort {
+    width: 105px;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .home__topbar {
+    flex-wrap: wrap;
+  }
+
+  .home__topbar-search {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+    margin: 4px 0 0;
+  }
+}
+
+/* Celular */
+
+@media (max-width: 600px) {
+  .home__topbar-search {
+    flex-wrap: wrap;
+  }
+
+  .home__search-input {
+    flex-basis: 100%;
+  }
+
+  .home__search-select,
+  .home__search-select--sort {
+    flex: 1;
+    width: auto;
+  }
+}
+/* =========================================================
+   BOOKFUN · Filtros del catálogo
+   ========================================================= */
+
+.home__filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding-top: 18px;
+  padding-bottom: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.home__filter-pills::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cada filtro funciona como una cápsula independiente */
+
+.home__filter-pills .filter-pill {
+  appearance: none;
+  -webkit-appearance: none;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  min-height: 38px;
+  padding: 0 16px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease;
+}
+
+/* Hover */
+
+.home__filter-pills .filter-pill:hover {
+  transform: translateY(-1px);
+
+  border-color: var(--color-primary-strong);
+
+  background: var(--color-surface);
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Filtro seleccionado */
+
+.home__filter-pills .filter-pill--active {
+  border-color: var(--color-primary-strong);
+
+  background: var(--color-primary-strong);
+  color: #fff;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Hover del seleccionado */
+
+.home__filter-pills .filter-pill--active:hover {
+  background: var(--color-primary-strong);
+  color: #fff;
+
+  transform: translateY(-1px);
+}
+
+/* Separación visual entre géneros y orden */
+
+.home__filter-pills .filter-pill[data-sort="recommended"] {
+  margin-left: 8px;
+}
+
+/* Tema oscuro */
+
+[data-theme="dark"] .home__filter-pills .filter-pill {
+  background: var(--color-surface-2);
+}
+
+[data-theme="dark"] .home__filter-pills .filter-pill:hover {
+  background: var(--color-surface);
+}
+
+[data-theme="dark"] .home__filter-pills .filter-pill--active,
+[data-theme="dark"] .home__filter-pills .filter-pill--active:hover {
+  background: var(--color-primary-strong);
+  color: #fff;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .home__filter-pills {
+    gap: 8px;
+    padding-top: 14px;
+    padding-bottom: 16px;
+  }
+
+  .home__filter-pills .filter-pill {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 12px;
+  }
+
+  .home__filter-pills .filter-pill[data-sort="recommended"] {
+    margin-left: 4px;
+  }
+}
+
+/* Celular */
+
+@media (max-width: 600px) {
+  .home__filter-pills {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .home__filter-pills .filter-pill {
+    min-height: 35px;
+    padding: 0 13px;
+  }
+}
+/* =========================================================
+   BOOKFUN · Eliminar espacio lateral del menú antiguo
+   ========================================================= */
+
+.home,
+.screen {
+  width: 100%;
+  max-width: 100%;
+}
+
+.home__topbar,
+.home__topbar.page-container {
+  width: 100%;
+  max-width: var(--container-max-width, 1400px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Las pantallas internas ya usan navegación superior,
+   por lo que no deben reservar espacio para un sidebar lateral. */
+
+.screen > .app-shell,
+.screen > .layout,
+.screen > .page-layout,
+.screen > .content-layout {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+/* Evita que el antiguo sidebar invisible siga ocupando ancho */
+
+.sidebar,
+.app-sidebar,
+.side-nav,
+.navigation-sidebar {
+  display: none !important;
+}
+
+main,
+.main-content,
+.app-main,
+.page-content {
+  margin-left: 0;
+}
