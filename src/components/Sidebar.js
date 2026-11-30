@@ -1,4 +1,4 @@
-/**
+﻿/**
  * BOOKFUN · Navegación superior unificada
  */
 (function (BookFun) {
@@ -40,33 +40,34 @@
 
     return html`
       <header
-        class="home__topbar page-container"
+        class="home__topbar page-container app-shell__topbar"
         aria-label="Navegación principal"
       >
-        <!-- LOGO -->
-        ${Logo()}
+        <div class="app-shell__topbar-brand">
+          ${Logo()}
 
-        <!-- NAVEGACIÓN -->
-        <nav class="topbar__nav" aria-label="Navegación principal">
-          ${NAV_ITEMS.map(
-            (item) =>
-              html` <a
-                class="nav-link ${isActive(item.route, active)
-                  ? "nav-link--active"
-                  : ""}"
-                href="#${item.route}"
-                data-tour="nav-${item.route}"
-                ${isActive(item.route, active)
-                  ? raw('aria-current="page"')
-                  : ""}
-              >
-                ${raw(Icon(item.icon))}
-                <span class="nav-link__label">${item.label}</span>
-              </a>`,
-          )}
-        </nav>
+          <nav class="topbar__nav" aria-label="Navegación principal">
+            ${NAV_ITEMS.map(
+              (item) =>
+                html` <a
+                  class="nav-link ${isActive(item.route, active)
+                    ? "nav-link--active"
+                    : ""}"
+                  href="#${item.route}"
+                  data-tour="nav-${item.route}"
+                  ${isActive(item.route, active)
+                    ? raw('aria-current="page"')
+                    : ""}
+                >
+                  ${raw(Icon(item.icon))}
+                  <span class="nav-link__label">${item.label}</span>
+                </a>`,
+            )}
+          </nav>
+        </div>
 
-        <!-- ACCIONES (Tema + Avatar de perfil idéntico a Mi Lectura) -->
+        <div class="app-shell__topbar-spacer" aria-hidden="true"></div>
+
         <div class="home__topbar-actions">
           ${ThemeToggle()}
           ${user
@@ -117,3 +118,4 @@
   BookFun.components.TabBar = TabBar;
   BookFun.components.NAV_ITEMS = NAV_ITEMS;
 })(window.BookFun);
+
