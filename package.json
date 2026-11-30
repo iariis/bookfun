@@ -1,0 +1,10 @@
+{
+  "name": "bookfun",
+  "version": "1.0.0",
+  "description": "BOOKFUN · Prototipo de tres pantallas (Inicio, Dashboard, Mi lectura) para el final de Diseño de Interfaces",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js"
+  },
+  "license": "UNLICENSED"
+}

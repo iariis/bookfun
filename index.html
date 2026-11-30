@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BOOKFUN — Convertimos la lectura en entretenimiento. Prototipo: Inicio, Dashboard y Mi lectura, con acceso, catálogo y perfil." />
+  <meta name="theme-color" content="#F7F5FD" />
+  <title>BOOKFUN</title>
+
+  <!-- Tipografía de interfaz (Inter). Si no hay conexión, cae a system-ui. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet" />
+
+  <!-- Estilos: tokens → base → layout → componentes → pantallas -->
+  <link rel="stylesheet" href="src/styles/tokens.css" />
+  <link rel="stylesheet" href="src/styles/base.css" />
+  <link rel="stylesheet" href="src/styles/layout.css" />
+  <link rel="stylesheet" href="src/styles/components.css" />
+  <link rel="stylesheet" href="src/styles/screens/intro.css" />
+  <link rel="stylesheet" href="src/styles/screens/home.css" />
+  <link rel="stylesheet" href="src/styles/screens/auth.css" />
+  <link rel="stylesheet" href="src/styles/screens/dashboard.css" />
+  <link rel="stylesheet" href="src/styles/screens/reading.css" />
+  <link rel="stylesheet" href="src/styles/screens/catalog.css" />
+</head>
+<body>
+  <!-- Raíz de la aplicación: el router monta acá cada pantalla -->
+  <div id="app" class="app"></div>
+
+  <!-- Capas superpuestas: diálogos de herramientas y avisos -->
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <!--
+    Scripts clásicos (sin bundler ni módulos ES) para que el prototipo
+    funcione abriendo index.html directamente desde el disco.
+    El orden importa: núcleo → datos → servicios → componentes → pantallas → app.
+  -->
+  <!-- Núcleo -->
+  <script src="src/config/constants.js"></script>
+  <script src="src/utils/dom.js"></script>
+  <script src="src/utils/format.js"></script>
+  <script src="src/utils/gridOverlay.js"></script>
+
+  <!-- Datos -->
+  <script src="src/data/books.js"></script>
+  <script src="src/data/user.js"></script>
+
+  <!-- Servicios -->
+  <script src="src/services/storage.service.js"></script>
+  <script src="src/services/theme.service.js"></script>
+  <script src="src/services/auth.service.js"></script>
+  <script src="src/services/library.service.js"></script>
+  <script src="src/services/text.service.js"></script>
+  <script src="src/services/web.service.js"></script>
+  <script src="src/services/streak.service.js"></script>
+  <script src="src/services/story.service.js"></script>
+  <script src="src/services/reading.service.js"></script>
+  <script src="src/services/audio.service.js"></script>
+
+  <!-- Componentes reutilizables -->
+  <script src="src/components/Icon.js"></script>
+  <script src="src/components/ThemeToggle.js"></script>
+  <script src="src/components/Flame.js"></script>
+  <script src="src/components/Avatar.js"></script>
+  <script src="src/components/BookCover.js"></script>
+  <script src="src/components/BookCard.js"></script>
+  <script src="src/components/ProgressBar.js"></script>
+  <script src="src/components/Sidebar.js"></script>
+  <script src="src/components/AppShell.js"></script>
+  <script src="src/components/StatTile.js"></script>
+  <script src="src/components/StreakWeek.js"></script>
+  <script src="src/components/ToolButton.js"></script>
+  <script src="src/components/Modal.js"></script>
+  <script src="src/components/Toast.js"></script>
+  <script src="src/components/Intro.js"></script>
+  <script src="src/components/Tour.js"></script>
+
+  <!-- Pantallas -->
+  <script src="src/screens/HomeScreen.js"></script>
+  <script src="src/screens/AuthScreen.js"></script>
+  <script src="src/screens/DashboardScreen.js"></script>
+  <script src="src/screens/ReadingScreen.js"></script>
+  <script src="src/screens/CatalogScreen.js"></script>
+  <script src="src/screens/BookDetailScreen.js"></script>
+  <script src="src/screens/ProfileScreen.js"></script>
+
+  <!-- Aplicación -->
+  <script src="src/router.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

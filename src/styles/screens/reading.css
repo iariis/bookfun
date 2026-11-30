@@ -1,0 +1,188 @@
+/* =========================================================
+   BOOKFUN · Pantalla 3: Mi lectura
+   Grilla: lector 8 + herramientas 4 · columna de lectura ≤ 68ch
+   ========================================================= */
+.reading-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.reading-header__book { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.reading-header__actions { display: flex; align-items: center; gap: var(--space-2); }
+.focus-toggle[aria-pressed="true"] { border-color: var(--color-primary-strong); background: var(--color-primary-soft); color: var(--color-primary-strong); }
+.reading-header__title { display: block; font-size: var(--text-base); font-weight: 700; overflow-wrap: anywhere; }
+.reading-header__meta { display: block; color: var(--color-text-muted); font-size: var(--text-xs); }
+
+.reading-layout { align-items: start; }
+
+/* Área principal de lectura: el libro se destaca del resto con un halo propio */
+.reader {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(520px 260px at 100% 0%, var(--accent-200, var(--lavanda-200)), transparent 62%),
+    var(--color-surface);
+  box-shadow: 0 1px 2px rgba(35, 30, 58, 0.05), 0 24px 60px rgba(142, 120, 240, 0.16);
+  transition: box-shadow var(--duration-slow) var(--ease), transform var(--duration-slow) var(--ease);
+}
+[data-theme="dark"] .reader { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 24px 60px rgba(0, 0, 0, 0.45); }
+
+/* ---------- Modo enfoque: todo lo que no es el libro se atenúa ---------- */
+.reading.screen { position: relative; }
+.reading--focus::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 70% at 42% 45%, transparent 35%, var(--overlay) 100%),
+    rgba(35, 30, 58, 0.12);
+  animation: fade-in 400ms var(--ease);
+}
+.reading--focus .sidebar,
+.reading--focus .mobile-bar,
+.reading--focus .tabbar,
+.reading--focus .tools-panel,
+.reading--focus .btn-back,
+.reading--focus .reading-header__book,
+.reading--focus .reading-header__actions .chip {
+  opacity: 0.28;
+  filter: saturate(0.3);
+  transition: opacity var(--duration-base) var(--ease), filter var(--duration-base) var(--ease);
+}
+.reading--focus .sidebar:hover,
+.reading--focus .sidebar:focus-within,
+.reading--focus .tools-panel:hover,
+.reading--focus .tools-panel:focus-within,
+.reading--focus .btn-back:hover,
+.reading--focus .mobile-bar:hover,
+.reading--focus .tabbar:hover { opacity: 1; filter: none; }
+.reading--focus .reader {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4), 0 40px 100px rgba(35, 30, 58, 0.35), 0 0 80px rgba(142, 120, 240, 0.25);
+}
+[data-theme="dark"] .reading--focus .reader { box-shadow: 0 0 0 1px rgba(196, 181, 255, 0.25), 0 40px 100px rgba(0, 0, 0, 0.6), 0 0 90px rgba(142, 120, 240, 0.3); }
+.reading--focus .chapter__text { font-size: 1.2rem; }
+
+.chapter {
+  max-width: 68ch;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-3) var(--space-4);
+}
+
+.chapter__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  color: var(--color-primary-strong);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.chapter__label span + span::before { content: "·"; margin-right: var(--space-3); color: var(--color-text-muted); }
+
+.chapter__title {
+  margin: var(--space-3) 0 var(--space-6);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.chapter__text {
+  display: grid;
+  gap: 1.1em;
+  color: var(--color-reading-text);
+  font-family: var(--font-editorial);
+  font-size: var(--text-lg);
+  line-height: var(--leading-reading);
+  overflow-wrap: anywhere;
+}
+.chapter__text p { color: inherit; }
+/* Verso (Martín Fierro): se respetan los saltos de línea de cada estrofa */
+.chapter__text p.is-verse { white-space: pre-line; text-indent: 0; max-width: 34ch; margin-left: auto; margin-right: auto; }
+.chapter--verse .chapter__text p:first-child::first-letter { float: none; margin: 0; padding: 0; background: none; color: inherit; font-size: inherit; font-weight: inherit; line-height: inherit; }
+.chapter__text p:first-child::first-letter {
+  float: left;
+  margin: 0.1em 0.14em 0 0;
+  padding: 0.05em 0.18em;
+  border-radius: 10px;
+  background: var(--accent-200, var(--lavanda-200));
+  color: var(--ink-900);
+  font-size: 3.1em;
+  font-weight: 700;
+  line-height: 0.95;
+}
+[data-theme="dark"] .chapter__text p:first-child::first-letter { color: var(--color-text); }
+
+.chapter__caption { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-6); color: var(--color-text-muted); font-size: var(--text-xs); }
+.chapter__caption .icon { color: var(--color-primary-strong); }
+
+.reader__footer {
+  max-width: 68ch;
+  margin: var(--space-6) auto 0;
+  padding: var(--space-5) var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.reader__controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+.reader__controls .btn:last-child { justify-self: end; }
+.reader__controls .btn:first-child { justify-self: start; }
+
+.reader__counter { display: grid; justify-items: center; gap: 2px; color: var(--color-text-muted); font-size: var(--text-xs); text-align: center; }
+.reader__counter strong { font-size: var(--text-base); font-variant-numeric: tabular-nums; }
+
+.reader__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+.reader__status .icon { flex-shrink: 0; color: var(--color-success); }
+.reader__status .reader__reset { margin-left: auto; }
+
+/* Panel de herramientas */
+.tools-panel { position: sticky; top: var(--space-6); display: grid; gap: var(--space-3); }
+.tools-panel .card__header { margin-bottom: 0; }
+.tools-panel__lead { margin-bottom: var(--space-1); }
+.tools-panel__hint { padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface-2); color: var(--color-text-muted); font-size: var(--text-xs); line-height: 1.5; }
+
+@media (max-width: 1100px) {
+  .tools-panel { position: static; }
+}
+
+@media (max-width: 760px) {
+  .chapter { padding: var(--space-4) 0 var(--space-2); }
+  .reader__footer { padding-left: 0; padding-right: 0; }
+  .chapter__text { font-size: var(--text-base); }
+}
+
+@media (max-width: 560px) {
+  .reading-header { display: grid; grid-template-columns: 1fr auto; grid-auto-flow: dense; align-items: center; }
+  .reading-header__book { grid-column: 1 / -1; }
+  .btn-back span { display: none; }
+  .focus-toggle span { display: none; }
+  .focus-toggle { width: 38px; padding: 0; }
+  .reading--focus .chapter__text { font-size: var(--text-lg); }
+  .reader__controls { grid-template-columns: 1fr 1fr; }
+  .reader__counter { grid-column: 1 / -1; order: -1; }
+  .reader__controls .btn { width: 100%; }
+  .reader__status { flex-wrap: wrap; }
+  .reader__status > span { flex: 1 1 200px; }
+  .reader__status .reader__reset { flex-basis: 100%; justify-content: flex-start; margin-left: 0; padding-left: 0; }
+}

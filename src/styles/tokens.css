@@ -1,0 +1,185 @@
+/* =========================================================
+   BOOKFUN · Design tokens
+   Identidad visual v2: paleta pastel con modo claro y oscuro.
+   - Color base: "tinta" índigo para texto; pasteles para superficies
+     de acento, acciones y codificación por libro.
+   - Tipografía: Inter (interfaz) + Georgia (editorial).
+   - Grilla: 12 columnas, canal 24px, contenedor 1200px, escala 8pt.
+   ========================================================= */
+:root {
+  /* --- Pasteles (iguales en ambos temas: son la identidad) --- */
+  --lavanda-100: #F1ECFF;
+  --lavanda-200: #DDD4FF;
+  --lavanda-300: #C4B5FF;
+  --lavanda-500: #8E78F0;
+  --lavanda-700: #5B48C4;
+
+  --menta-200: #CDF1E3;
+  --menta-500: #4FB894;
+
+  --durazno-200: #FFDCCB;
+  --durazno-500: #EF9468;
+
+  --cielo-200: #CFE6FF;
+  --cielo-500: #5E9DF2;
+
+  --limon-200: #FFF0BF;
+  --limon-500: #D9A82E;
+
+  --rosa-200: #FFD6E6;
+  --rosa-500: #EC7AA5;
+
+  /* --- Tinta (texto) --- */
+  --ink-900: #231E3A;
+  --ink-700: #3C3658;
+  --ink-500: #6F6A8A;
+
+  /* --- Tipografía --- */
+  --font-ui: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-editorial: "Fraunces", Georgia, "Iowan Old Style", "Times New Roman", serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: clamp(1.9rem, 2.8vw, 2.5rem);
+  --text-display: clamp(2.4rem, 5.6vw, 4.6rem);
+
+  --leading-tight: 1.08;
+  --leading-normal: 1.55;
+  --leading-reading: 1.9;
+
+  /* --- Escala 8pt --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* --- Grilla --- */
+  --grid-columns: 12;
+  --grid-gutter: 24px;
+  --content-max: 1200px;
+  --sidebar-width: 248px;
+  --tabbar-height: 68px;
+
+  /* --- Forma --- */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* --- Movimiento --- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 480ms;
+
+  color-scheme: light;
+}
+
+/* ---------- Tema claro (por defecto) ---------- */
+:root,
+[data-theme="light"] {
+  --color-bg: #F7F5FD;
+  --color-bg-elevated: #FBFAFE;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F2EEFC;
+  --color-surface-3: #E9E3FA;
+
+  --color-text: var(--ink-900);
+  --color-text-soft: var(--ink-700);
+  --color-text-muted: var(--ink-500);
+  --color-border: rgba(35, 30, 58, 0.08);
+  --color-border-strong: rgba(91, 72, 196, 0.28);
+
+  --color-primary: var(--lavanda-300);        /* superficies de acción (botón primario) */
+  --color-primary-ink: var(--ink-900);        /* texto sobre el primario */
+  --color-primary-strong: var(--lavanda-700); /* enlaces, iconos, acentos con contraste */
+  --color-primary-soft: var(--lavanda-100);
+
+  --color-success: var(--menta-500);
+  --color-success-soft: var(--menta-200);
+  --color-warning: var(--limon-500);
+  --color-warning-soft: var(--limon-200);
+
+  --color-reading-text: #2A2540;
+
+  --gradient-primary: linear-gradient(135deg, var(--lavanda-300) 0%, var(--cielo-200) 100%);
+  --gradient-page:
+    radial-gradient(900px 600px at 8% -10%, rgba(196, 181, 255, 0.45), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgba(207, 230, 255, 0.55), transparent 55%),
+    radial-gradient(700px 500px at 60% 110%, rgba(255, 220, 203, 0.35), transparent 55%);
+
+  --shadow-card: 0 1px 2px rgba(35, 30, 58, 0.04), 0 12px 32px rgba(35, 30, 58, 0.07);
+  --shadow-float: 0 24px 60px rgba(35, 30, 58, 0.16);
+  --shadow-primary: 0 12px 28px rgba(142, 120, 240, 0.28);
+  --focus-ring: 0 0 0 3px rgba(142, 120, 240, 0.45);
+  --overlay: rgba(35, 30, 58, 0.42);
+}
+
+/* ---------- Tema oscuro ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #191630;
+  --color-bg-elevated: #1F1B38;
+  --color-surface: #231F3E;
+  --color-surface-2: #2C274B;
+  --color-surface-3: #363059;
+
+  --color-text: #F4F1FF;
+  --color-text-soft: #DAD4F0;
+  --color-text-muted: #ADA6C8;
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-strong: rgba(196, 181, 255, 0.38);
+
+  --color-primary: var(--lavanda-300);
+  --color-primary-ink: #191630;
+  --color-primary-strong: var(--lavanda-300);
+  --color-primary-soft: rgba(196, 181, 255, 0.14);
+
+  --color-success: #7FDDB8;
+  --color-success-soft: rgba(127, 221, 184, 0.16);
+  --color-warning: #F0C75C;
+  --color-warning-soft: rgba(240, 199, 92, 0.16);
+
+  --color-reading-text: #E6E1F5;
+
+  --gradient-primary: linear-gradient(135deg, var(--lavanda-300) 0%, var(--cielo-200) 100%);
+  --gradient-page:
+    radial-gradient(900px 600px at 8% -10%, rgba(142, 120, 240, 0.22), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgba(94, 157, 242, 0.14), transparent 55%),
+    radial-gradient(700px 500px at 60% 110%, rgba(239, 148, 104, 0.10), transparent 55%);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.2), 0 14px 36px rgba(0, 0, 0, 0.28);
+  --shadow-float: 0 26px 70px rgba(0, 0, 0, 0.45);
+  --shadow-primary: 0 12px 28px rgba(142, 120, 240, 0.32);
+  --focus-ring: 0 0 0 3px rgba(196, 181, 255, 0.5);
+  --overlay: rgba(10, 8, 20, 0.6);
+}
+
+/* ---------- Acentos por libro / sección ----------
+   Cada libro declara un acento pastel. Se usa en portada, chips y detalle. */
+.accent-lavanda { --accent-200: var(--lavanda-200); --accent-500: var(--lavanda-500); }
+.accent-menta   { --accent-200: var(--menta-200);   --accent-500: var(--menta-500); }
+.accent-durazno { --accent-200: var(--durazno-200); --accent-500: var(--durazno-500); }
+.accent-cielo   { --accent-200: var(--cielo-200);   --accent-500: var(--cielo-500); }
+.accent-limon   { --accent-200: var(--limon-200);   --accent-500: var(--limon-500); }
+.accent-rosa    { --accent-200: var(--rosa-200);    --accent-500: var(--rosa-500); }
+
+[data-theme="dark"] .accent-lavanda { --accent-200: rgba(196, 181, 255, 0.22); }
+[data-theme="dark"] .accent-menta   { --accent-200: rgba(79, 184, 148, 0.22); }
+[data-theme="dark"] .accent-durazno { --accent-200: rgba(239, 148, 104, 0.22); }
+[data-theme="dark"] .accent-cielo   { --accent-200: rgba(94, 157, 242, 0.22); }
+[data-theme="dark"] .accent-limon   { --accent-200: rgba(217, 168, 46, 0.22); }
+[data-theme="dark"] .accent-rosa    { --accent-200: rgba(236, 122, 165, 0.22); }

@@ -1,0 +1,91 @@
+/* =========================================================
+   BOOKFUN · Pantalla 2: Dashboard
+   Grilla: lectura actual 8 + racha 4 · estadísticas 12 · para vos 3 × 4
+   ========================================================= */
+.dashboard__greeting { display: flex; align-items: center; gap: var(--space-4); }
+.dashboard__greeting p { font-size: var(--text-sm); }
+.dashboard__greeting h1 { font-size: var(--text-2xl); letter-spacing: -0.03em; }
+
+.dashboard-grid { align-items: stretch; }
+
+/* Lectura actual */
+.current-reading {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+.current-reading > a { display: block; }
+.current-reading__title { margin: var(--space-1) 0; font-size: var(--text-2xl); font-weight: 700; letter-spacing: 0; overflow-wrap: anywhere; }
+.current-reading__author { font-size: var(--text-sm); }
+.current-reading__chapter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-3) 0 var(--space-5); }
+.current-reading__pages { margin-top: var(--space-2); font-size: var(--text-sm); }
+.current-reading__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-6); }
+
+/* Racha */
+.streak-card { display: flex; flex-direction: column; overflow: hidden; }
+.streak-card::before {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -40px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--durazno-200), transparent 72%);
+  opacity: 0.8;
+  pointer-events: none;
+  transition: background var(--duration-slow) var(--ease);
+}
+.streak-card--frozen::before { background: radial-gradient(closest-side, var(--cielo-200), transparent 72%); }
+.streak-card--off::before { opacity: 0.25; }
+[data-theme="dark"] .streak-card::before { opacity: 0.35; }
+.streak-card > * { position: relative; }
+.streak-card .card__title { white-space: nowrap; }
+.streak-card .card__header .chip { flex-shrink: 0; }
+.streak-hero { display: flex; align-items: center; gap: var(--space-4); margin: var(--space-1) 0 var(--space-5); }
+.streak-hero__copy { min-width: 0; }
+.streak-card__number {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 3.4rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+.streak-card__number small { color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0; line-height: 1.15; }
+.streak-card__message { margin: var(--space-3) 0 0; font-size: var(--text-sm); line-height: 1.5; }
+.streak-card .streak-week { margin-bottom: var(--space-5); }
+.streak-card__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+/* Para vos */
+.rec { display: grid; gap: var(--space-2); }
+.rec__reason {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 var(--space-2);
+  color: var(--color-primary-strong);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+.rec__reason .icon { width: 16px; height: 16px; }
+
+@media (max-width: 560px) {
+  .streak-card__number { font-size: 2.8rem; }
+  .streak-card__footer { flex-direction: column; align-items: flex-start; }
+  .current-reading { grid-template-columns: 1fr; justify-items: start; }
+  .current-reading__cta .btn { width: 100%; }
+  .page-header .btn { width: 100%; }
+}
