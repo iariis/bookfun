@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
@@ -2878,11 +2879,22 @@ main,
    BOOKFUN · Pantalla 2: Dashboard
    Grilla: lectura actual 8 + racha 4 · estadísticas 12 · para vos 3 × 4
    ========================================================= */
-.dashboard__greeting { display: flex; align-items: center; gap: var(--space-4); }
-.dashboard__greeting p { font-size: var(--text-sm); }
-.dashboard__greeting h1 { font-size: var(--text-2xl); letter-spacing: -0.03em; }
+.dashboard__greeting {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.dashboard__greeting p {
+  font-size: var(--text-sm);
+}
+.dashboard__greeting h1 {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.03em;
+}
 
-.dashboard-grid { align-items: stretch; }
+.dashboard-grid {
+  align-items: stretch;
+}
 
 /* Lectura actual */
 .current-reading {
@@ -2891,15 +2903,44 @@ main,
   gap: var(--space-6);
   align-items: center;
 }
-.current-reading > a { display: block; }
-.current-reading__title { margin: var(--space-1) 0; font-size: var(--text-2xl); font-weight: 700; letter-spacing: 0; overflow-wrap: anywhere; }
-.current-reading__author { font-size: var(--text-sm); }
-.current-reading__chapter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-3) 0 var(--space-5); }
-.current-reading__pages { margin-top: var(--space-2); font-size: var(--text-sm); }
-.current-reading__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-6); }
+.current-reading > a {
+  display: block;
+}
+.current-reading__title {
+  margin: var(--space-1) 0;
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.current-reading__author {
+  font-size: var(--text-sm);
+}
+.current-reading__chapter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 var(--space-5);
+}
+.current-reading__pages {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+.current-reading__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
 
 /* Racha */
-.streak-card { display: flex; flex-direction: column; overflow: hidden; }
+.streak-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
 .streak-card::before {
   content: "";
   position: absolute;
@@ -2908,19 +2949,42 @@ main,
   width: 220px;
   height: 220px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, var(--durazno-200), transparent 72%);
+  background: radial-gradient(
+    closest-side,
+    var(--durazno-200),
+    transparent 72%
+  );
   opacity: 0.8;
   pointer-events: none;
   transition: background var(--duration-slow) var(--ease);
 }
-.streak-card--frozen::before { background: radial-gradient(closest-side, var(--cielo-200), transparent 72%); }
-.streak-card--off::before { opacity: 0.25; }
-[data-theme="dark"] .streak-card::before { opacity: 0.35; }
-.streak-card > * { position: relative; }
-.streak-card .card__title { white-space: nowrap; }
-.streak-card .card__header .chip { flex-shrink: 0; }
-.streak-hero { display: flex; align-items: center; gap: var(--space-4); margin: var(--space-1) 0 var(--space-5); }
-.streak-hero__copy { min-width: 0; }
+.streak-card--frozen::before {
+  background: radial-gradient(closest-side, var(--cielo-200), transparent 72%);
+}
+.streak-card--off::before {
+  opacity: 0.25;
+}
+[data-theme="dark"] .streak-card::before {
+  opacity: 0.35;
+}
+.streak-card > * {
+  position: relative;
+}
+.streak-card .card__title {
+  white-space: nowrap;
+}
+.streak-card .card__header .chip {
+  flex-shrink: 0;
+}
+.streak-hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-1) 0 var(--space-5);
+}
+.streak-hero__copy {
+  min-width: 0;
+}
 .streak-card__number {
   display: flex;
   align-items: center;
@@ -2931,9 +2995,21 @@ main,
   line-height: 0.9;
   font-variant-numeric: tabular-nums;
 }
-.streak-card__number small { color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0; line-height: 1.15; }
-.streak-card__message { margin: var(--space-3) 0 0; font-size: var(--text-sm); line-height: 1.5; }
-.streak-card .streak-week { margin-bottom: var(--space-5); }
+.streak-card__number small {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+.streak-card__message {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+.streak-card .streak-week {
+  margin-bottom: var(--space-5);
+}
 .streak-card__footer {
   display: flex;
   justify-content: space-between;
@@ -2946,7 +3022,10 @@ main,
 }
 
 /* Para vos */
-.rec { display: grid; gap: var(--space-2); }
+.rec {
+  display: grid;
+  gap: var(--space-2);
+}
 .rec__reason {
   display: flex;
   align-items: center;
@@ -2956,16 +3035,55 @@ main,
   font-size: var(--text-xs);
   font-weight: 600;
 }
-.rec__reason .icon { width: 16px; height: 16px; }
-
-@media (max-width: 560px) {
-  .streak-card__number { font-size: 2.8rem; }
-  .streak-card__footer { flex-direction: column; align-items: flex-start; }
-  .current-reading { grid-template-columns: 1fr; justify-items: start; }
-  .current-reading__cta .btn { width: 100%; }
-  .page-header .btn { width: 100%; }
+.rec__reason .icon {
+  width: 16px;
+  height: 16px;
 }
 
+@media (max-width: 560px) {
+  .streak-card__number {
+    font-size: 2.8rem;
+  }
+  .streak-card__footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .current-reading {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+  .current-reading__cta .btn {
+    width: 100%;
+  }
+  .page-header .btn {
+    width: 100%;
+  }
+}
+/* Limpieza absoluta de fondos o esquinas extrañas en los StatTiles */
+.stat-tile {
+  position: relative;
+  overflow: hidden;
+}
+.stat-tile::before,
+.stat-tile::after {
+  display: none !important;
+}
+
+/* Corrección para que el gráfico semanal dentro del bento no se estire de más */
+.stat-tile--chart {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stat-tile--chart .bars {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  height: 82px;
+  margin: 12px auto 0;
+  box-sizing: border-box;
+}
 </style>
   <style>
 /* src/styles/screens/reading.css */
@@ -3306,6 +3424,7 @@ main,
 
 </style>
 </head>
+
 <body>
   <!-- Raíz de la aplicación: el router monta acá cada pantalla -->
   <div id="app" class="app"></div>
@@ -3319,6 +3438,7 @@ main,
     funcione abriendo index.html directamente desde el disco.
     El orden importa: núcleo → datos → servicios → componentes → pantallas → app.
   -->
+
   <!-- Núcleo -->
   <script>
 /* src/config/constants.js */
@@ -8826,268 +8946,500 @@ main,
 </script>
   <script>
 /* src/screens/DashboardScreen.js */
+
 /**
  * BOOKFUN · Pantalla 2: Dashboard (control y monitoreo)
- *
- * Guía: agrupamiento lógico (máx. 5–7 bloques por grupo) · controles amplios y
- * cercanos · lectura rápida de estados.
- * Grilla 12 col: lectura actual 8 + racha 4 · estadísticas 12 (gráfico + 5 indicadores) · para vos 3 × 4.
- * Al primer ingreso se ofrece un tutorial guiado sobre la propia interfaz (Tour).
+ * Alineado a segunda persona, sin recomendaciones duplicadas y estructura intacta.
  */
 (function (BookFun) {
-  'use strict';
+  "use strict";
 
   const { html, raw } = BookFun.utils.dom;
   const { ROUTES } = BookFun.config;
   const { greeting, longDate, firstName, number } = BookFun.utils.format;
-  const { Icon, AppShell, BookCover, ProgressBar, StreakWeek, BookCard, Tour, Flame, FlameDot, Avatar } = BookFun.components;
-  const { AuthService, ReadingService, LibraryService, StreakService, TextService } = BookFun.services;
+
+  const {
+    Icon,
+    AppShell,
+    BookCover,
+    ProgressBar,
+    StreakWeek,
+    Tour,
+    Flame,
+    FlameDot,
+    Avatar,
+  } = BookFun.components;
+
+  const {
+    AuthService,
+    ReadingService,
+    StreakService,
+    TextService,
+  } = BookFun.services;
 
   let unsubscribeIndex = null;
 
   function header(user) {
-    return html`
-      <header class="page-header">
-        <div class="dashboard__greeting">
-          ${Avatar(user)}
-          <div>
-            <p>${greeting()} · ${longDate()}</p>
-            <h1>Hola, ${firstName(user.name)}</h1>
-          </div>
+    return html` <header class="page-header">
+      <div class="dashboard__greeting">
+        ${Avatar(user)}
+        <div>
+          <p>${greeting()} · ${longDate()}</p>
+          <h1>Hola, ${firstName(user.name)}</h1>
         </div>
-        <a class="btn btn--secondary" href="#${ROUTES.CATALOG}" data-tour="explore">${raw(Icon('explore'))} Explorar libros</a>
-      </header>`;
+      </div>
+    </header>`;
   }
 
   function currentReadingCard(progress) {
     if (!progress) {
-      return html`
-        <article class="card col-8 col-lg-12" aria-labelledby="current-title" data-tour="current">
-          <div class="card__header">
-            <h2 class="card__title" id="current-title">${raw(Icon('reading'))} Continuá leyendo</h2>
-            <span class="chip">Sin lectura</span>
-          </div>
-          <div class="empty">
-            <span class="empty__icon">${raw(Icon('library'))}</span>
-            <h3>Todavía no elegiste un libro</h3>
-            <p>Elegí uno del catálogo y tu progreso aparece acá.</p>
-            <a class="btn btn--primary btn--lg" href="#${ROUTES.CATALOG}">Explorar libros ${raw(Icon('arrow-right'))}</a>
-          </div>
-        </article>`;
+      return html` <article
+        class="card col-8 col-lg-12"
+        aria-labelledby="current-title"
+        data-tour="current"
+      >
+        <div class="card__header">
+          <h2 class="card__title" id="current-title">
+            ${raw(Icon("reading"))} Continuá leyendo
+          </h2>
+
+          <span class="chip">Sin lectura</span>
+        </div>
+
+        <div class="empty">
+          <span class="empty__icon">${raw(Icon("library"))}</span>
+          <h3>Todavía no elegiste un libro</h3>
+          <p>Elegí uno del catálogo y tu progreso aparece acá.</p>
+
+          <a class="btn btn--primary btn--lg" href="#${ROUTES.CATALOG}">
+            Ir al catálogo ${raw(Icon("arrow-right"))}
+          </a>
+        </div>
+      </article>`;
     }
 
     const { book } = progress;
-    const chapterLabel = progress.chapter.provisional ? 'Preparando capítulos…' : `Capítulo ${progress.chapterIndex} de ${progress.chapterCount}`;
-    return html`
-      <article class="card card--pastel col-8 col-lg-12 accent-${book.accent}" aria-labelledby="current-title" data-tour="current">
-        <div class="card__header">
-          <h2 class="card__title" id="current-title">${raw(Icon('reading'))} ${progress.isFinished ? 'Último libro' : 'Continuá leyendo'}</h2>
-          <span class="chip ${progress.isFinished ? 'chip--success' : 'chip--primary'}"><span class="chip__dot"></span>${progress.status}</span>
-        </div>
 
-        <div class="current-reading">
-          <a href="#${ROUTES.BOOK}/${book.id}" aria-label="Ver detalle de ${book.title}">${BookCover(book, { size: 'md' })}</a>
-          <div>
-            <div class="eyebrow">Lectura actual</div>
-            <h3 class="current-reading__title text-editorial">${book.title}</h3>
-            <p class="current-reading__author">${book.author}</p>
+    const chapterLabel = progress.chapter.provisional
+      ? "Preparando capítulos…"
+      : `Capítulo ${progress.chapterIndex} de ${progress.chapterCount}`;
 
-            <div class="current-reading__chapter">
-              <span class="chip chip--accent" data-chapter-chip>${chapterLabel}</span>
-              <span class="chip">${raw(Icon('clock'))} ${progress.isFinished ? 'Completado' : `${progress.remainingLabel} restantes`}</span>
-            </div>
+    return html` <article
+      class="card card--pastel col-8 col-lg-12 accent-${book.accent}"
+      aria-labelledby="current-title"
+      data-tour="current"
+    >
+      <div class="card__header">
+        <h2 class="card__title" id="current-title">
+          ${raw(Icon("reading"))}
+          ${progress.isFinished ? "Último libro" : "Continuá leyendo"}
+        </h2>
 
-            ${ProgressBar({ value: progress.percent, label: 'Progreso' })}
-            <p class="current-reading__pages"><strong>${progress.page}</strong> de ${progress.totalPages} páginas leídas</p>
+        <span
+          class="chip ${progress.isFinished
+            ? "chip--success"
+            : "chip--primary"}"
+        >
+          <span class="chip__dot"></span>
+          ${progress.status}
+        </span>
+      </div>
 
-            <div class="current-reading__cta">
+      <div class="current-reading">
+        <a
+          href="#${ROUTES.BOOK}/${book.id}"
+          aria-label="Ver detalle de ${book.title}"
+        >
+          ${BookCover(book, { size: "md" })}
+        </a>
+
+        <div>
+          <div class="eyebrow">Lectura actual</div>
+
+          <h3 class="current-reading__title text-editorial">
+            ${book.title}
+          </h3>
+
+          <p class="current-reading__author">${book.author}</p>
+
+          <div class="current-reading__chapter">
+            <span class="chip chip--accent" data-chapter-chip>
+              ${chapterLabel}
+            </span>
+
+            <span class="chip">
+              ${raw(Icon("clock"))}
               ${progress.isFinished
-                ? html`<a class="btn btn--primary btn--lg" href="#${ROUTES.CATALOG}">Elegir el próximo ${raw(Icon('arrow-right'))}</a>
-                       <a class="btn btn--secondary" href="#${ROUTES.READING}">Releer</a>`
-                : html`<a class="btn btn--primary btn--lg" href="#${ROUTES.READING}" data-tour="continue">Continuar leyendo ${raw(Icon('arrow-right'))}</a>
-                       <span class="muted text-sm">Vas por: ${progress.chapter.provisional ? 'el comienzo' : progress.chapter.title}</span>`}
-            </div>
+                ? "Completado"
+                : `${progress.remainingLabel} restantes`}
+            </span>
+          </div>
+
+          ${ProgressBar({ value: progress.percent, label: "Progreso" })}
+
+          <p class="current-reading__pages">
+            <strong>${progress.page}</strong>
+            de ${progress.totalPages} páginas leídas
+          </p>
+
+          <div class="current-reading__cta">
+            ${progress.isFinished
+              ? html`<a
+                  class="btn btn--primary btn--lg"
+                  href="#${ROUTES.CATALOG}"
+                >
+                  Elegir el próximo ${raw(Icon("arrow-right"))}
+                </a>
+
+                <a class="btn btn--secondary" href="#${ROUTES.READING}">
+                  Releer
+                </a>`
+              : html`<a
+                  class="btn btn--primary btn--lg"
+                  href="#${ROUTES.READING}"
+                  data-tour="continue"
+                >
+                  Continuar leyendo ${raw(Icon("arrow-right"))}
+                </a>
+
+                <span class="muted text-sm">
+                  Vas por:
+                  ${progress.chapter.provisional
+                    ? "el comienzo"
+                    : progress.chapter.title}
+                </span>`}
           </div>
         </div>
-      </article>`;
+      </div>
+    </article>`;
   }
 
   function streakCard() {
     const streak = StreakService.getState();
-    const status = { lit: 'Al día', pending: 'Pendiente hoy', frozen: 'Congelada', off: 'Sin racha' }[streak.mood];
-    const statusClass = { lit: 'chip--success', pending: 'chip--warning', frozen: 'chip--frozen', off: '' }[streak.mood];
-    return html`
-      <article class="card streak-card streak-card--${streak.mood} col-4 col-lg-12 accent-durazno" aria-labelledby="streak-title" data-tour="streak">
-        <div class="card__header">
-          <h2 class="card__title" id="streak-title">${raw(Icon('flame'))} Racha de lectura</h2>
-          <span class="chip ${statusClass}"><span class="chip__dot"></span>${status}</span>
-        </div>
 
-        <div class="streak-hero">
-          ${Flame({ mood: streak.mood, size: 104 })}
-          <div class="streak-hero__copy">
-            <div class="streak-card__number">${streak.current} <small>${streak.current === 1 ? 'día' : 'días'}<br />seguidos</small></div>
-            <p class="streak-card__message">${StreakService.message(streak)}</p>
+    const status = {
+      lit: "Al día",
+      pending: "Pendiente hoy",
+      frozen: "Congelada",
+      off: "Sin racha",
+    }[streak.mood];
+
+    const statusClass = {
+      lit: "chip--success",
+      pending: "chip--warning",
+      frozen: "chip--frozen",
+      off: "",
+    }[streak.mood];
+
+    return html` <article
+      class="card streak-card streak-card--${streak.mood} col-4 col-lg-12 accent-durazno"
+      aria-labelledby="streak-title"
+      data-tour="streak"
+    >
+      <div class="card__header">
+        <h2 class="card__title" id="streak-title">
+          ${raw(Icon("flame"))} Racha de lectura
+        </h2>
+
+        <span class="chip ${statusClass}">
+          <span class="chip__dot"></span>
+          ${status}
+        </span>
+      </div>
+
+      <div class="streak-hero">
+        ${Flame({ mood: streak.mood, size: 104 })}
+
+        <div class="streak-hero__copy">
+          <div class="streak-card__number">
+            ${streak.current}
+
+            <small>
+              ${streak.current === 1 ? "día" : "días"}<br />
+              seguidos
+            </small>
           </div>
+
+          <p class="streak-card__message">
+            ${StreakService.message(streak)}
+          </p>
         </div>
+      </div>
 
-        ${StreakWeek({ week: streak.week })}
+      ${StreakWeek({ week: streak.week })}
 
-        <div class="streak-card__footer">
-          <span class="streak-shield ${streak.freezes ? 'is-ready' : 'is-used'}" title="${streak.freezes ? 'Si un día no leés, el protector congela la racha en vez de romperla.' : `Protector usado. Se recarga el lunes ${streak.nextGrant.slice(8)}/${streak.nextGrant.slice(5, 7)}.`}">
-            ${raw(Icon(streak.freezes ? 'shield' : 'snowflake'))}
-            <span>${streak.freezes ? `${streak.freezes} protector de racha` : 'Protector usado · vuelve el lunes'}</span>
+      <div class="streak-card__footer">
+        <span
+          class="streak-shield ${streak.freezes ? "is-ready" : "is-used"}"
+          title="${streak.freezes
+            ? "Si un día no leés, el protector congela la racha en vez de romperla."
+            : `Protector usado. Se recarga el lunes ${streak.nextGrant.slice(8)}/${streak.nextGrant.slice(5, 7)}.`}"
+        >
+          ${raw(Icon(streak.freezes ? "shield" : "snowflake"))}
+
+          <span>
+            ${streak.freezes
+              ? `${streak.freezes} protector de racha`
+              : "Protector usado · vuelve el lunes"}
           </span>
-          <span>Mejor racha: <strong>${streak.best}</strong> días</span>
-        </div>
-      </article>`;
+        </span>
+
+        <span>
+          Mejor racha: <strong>${streak.best}</strong> días
+        </span>
+      </div>
+    </article>`;
   }
 
-  /** Gráfico de barras de los últimos 7 días, en SVG puro. */
   function weekChart(last7) {
-    const max = Math.max(8, ...last7.map((d) => d.pages));
-    const w = 280;
-    const h = 96;
-    const gap = 10;
+    const max = Math.max(8, ...last7.map((d) => Number(d.pages) || 0));
+    const w = 240;
+    const h = 92;
+    const gap = 8;
     const bw = (w - gap * (last7.length - 1)) / last7.length;
+
     const bars = last7
       .map((d, i) => {
-        const bh = Math.max(d.pages ? 6 : 3, (d.pages / max) * (h - 36));
+        const pages = Number(d.pages) || 0;
+
+        const bh = Math.max(
+          pages ? 6 : 3,
+          (pages / max) * (h - 38),
+        );
+
         const x = i * (bw + gap);
         const y = h - 18 - bh;
+
         return `
-          <g class="bars__bar ${d.today ? 'is-today' : ''} ${d.pages ? '' : 'is-empty'}">
-            <rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="6"/>
-            ${d.pages ? `<text x="${x + bw / 2}" y="${y - 6}" text-anchor="middle" class="bars__value">${d.pages}</text>` : ''}
-            <text x="${x + bw / 2}" y="${h - 2}" text-anchor="middle" class="bars__label">${d.label}</text>
+          <g class="bars__bar ${d.today ? "is-today" : ""} ${
+          pages ? "" : "is-empty"
+        }">
+            <rect
+              x="${x}"
+              y="${y}"
+              width="${bw}"
+              height="${bh}"
+              rx="6"
+            />
+
+            ${
+              pages
+                ? `<text
+                    x="${x + bw / 2}"
+                    y="${y - 6}"
+                    text-anchor="middle"
+                    class="bars__value"
+                  >${pages}</text>`
+                : ""
+            }
+
+            <text
+              x="${x + bw / 2}"
+              y="${h - 2}"
+              text-anchor="middle"
+              class="bars__label"
+            >${d.label}</text>
           </g>`;
       })
-      .join('');
-    return raw(`<svg class="bars" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${bars}</svg>`);
-  }
+      .join("");
 
-  function ring(percent, label) {
-    const r = 22;
-    const c = 2 * Math.PI * r;
-    const off = c - (Math.min(100, percent) / 100) * c;
-    return raw(`
-      <svg class="ring" viewBox="0 0 56 56" aria-hidden="true">
-        <circle class="ring__track" cx="28" cy="28" r="${r}"/>
-        <circle class="ring__fill" cx="28" cy="28" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>
-        <text x="28" y="31" text-anchor="middle" class="ring__text">${label}</text>
-      </svg>`);
-  }
-
-  function dial(fromHour, toHour) {
-    const r = 22;
-    const c = 2 * Math.PI * r;
-    const span = ((toHour - fromHour + 24) % 24) / 24;
-    const start = (fromHour / 24) * 360 - 90;
-    return raw(`
-      <svg class="ring ring--dial" viewBox="0 0 56 56" aria-hidden="true">
-        <circle class="ring__track" cx="28" cy="28" r="${r}"/>
-        <circle class="ring__fill" cx="28" cy="28" r="${r}" stroke-dasharray="${(c * span).toFixed(1)} ${c.toFixed(1)}" transform="rotate(${start} 28 28)"/>
-        <circle cx="28" cy="6" r="2" class="ring__tick"/>
-      </svg>`);
+    return raw(
+      `<div class="bars__caption">Páginas leídas por día</div>
+       <svg
+         class="bars"
+         viewBox="0 0 ${w} ${h}"
+         aria-hidden="true"
+       >${bars}</svg>`,
+    );
   }
 
   function statsCard() {
     const finished = ReadingService.finished().length;
     const streak = StreakService.getState();
     const { activity } = BookFun.data;
+
     const books = activity.finishedBooks + finished;
     const goal = 15;
     const pages = 2480 + streak.pagesInApp;
-    const todayLabel = streak.pagesToday ? `+${streak.pagesToday} hoy` : 'Nada todavía hoy';
 
-    return html`
-      <article class="card col-12" aria-labelledby="stats-title" data-tour="stats">
-        <div class="card__header">
-          <h2 class="card__title" id="stats-title">${raw(Icon('stats'))} Mis estadísticas</h2>
-          <span class="card__hint">Últimos 7 días y acumulado</span>
-        </div>
-        <div class="stats-bento">
-          <div class="stat-tile stat-tile--chart accent-lavanda">
-            <div class="stat-tile__row">
-              <span class="stat-tile__icon">${raw(Icon('pages'))}</span>
-              <div>
-                <span class="stat-tile__label">Páginas esta semana</span>
-                <strong class="stat-tile__value">${number(streak.pagesThisWeek)}</strong>
-              </div>
-              <span class="chip chip--primary stat-tile__chip">${todayLabel}</span>
+    const weekPages = streak.last7.reduce(
+      (total, day) => total + (Number(day.pages) || 0),
+      0,
+    );
+
+    const todayLabel = streak.pagesToday
+      ? `+${streak.pagesToday} hoy`
+      : "Nada todavía hoy";
+
+    const booksPercent = Math.min(100, Math.round((books / goal) * 100));
+
+    return html` <article
+      class="card col-12"
+      aria-labelledby="stats-title"
+      data-tour="stats"
+    >
+      <div class="card__header">
+        <h2 class="card__title" id="stats-title">
+          ${raw(Icon("stats"))} Tus estadísticas
+        </h2>
+
+        <span class="card__hint">Últimos 7 días y acumulado</span>
+      </div>
+
+      <div class="stats-bento">
+        <div class="stat-tile stat-tile--chart accent-lavanda">
+          <div class="stat-tile__row">
+            <span class="stat-tile__icon">
+              ${raw(Icon("pages"))}
+            </span>
+
+            <div>
+              <span class="stat-tile__label">
+                Páginas esta semana
+              </span>
+
+              <strong class="stat-tile__value">
+                ${number(weekPages)}
+              </strong>
             </div>
-            ${weekChart(streak.last7)}
+
+            <span class="stat-tile__chip stat-tile__status">
+              ${todayLabel}
+            </span>
           </div>
 
-          <div class="stat-tile stat-tile--ring accent-menta">
-            <span class="stat-tile__label">Libros leídos</span>
-            <div class="stat-tile__row">
-              <strong class="stat-tile__value">${books}</strong>
-              ${ring((books / goal) * 100, `${Math.round((books / goal) * 100)}%`)}
-            </div>
-            <span class="stat-tile__detail">${finished ? `${finished} en Bookfun · meta ${goal} este año` : `Meta: ${goal} este año`}</span>
-          </div>
-
-          <div class="stat-tile accent-cielo">
-            <span class="stat-tile__icon">${raw(Icon('library'))}</span>
-            <span class="stat-tile__label">Páginas leídas</span>
-            <strong class="stat-tile__value">${number(pages)}</strong>
-            <span class="stat-tile__detail">Acumuladas · ${number(streak.pagesInApp)} en la app</span>
-          </div>
-
-          <div class="stat-tile stat-tile--flame accent-durazno">
-            <span class="stat-tile__flame">${FlameDot({ mood: 'lit' })}</span>
-            <span class="stat-tile__label">Mejor racha</span>
-            <strong class="stat-tile__value">${streak.best} <small>días</small></strong>
-            <span class="stat-tile__detail">${streak.current >= streak.best && streak.current > 0 ? '¡La estás superando!' : `Hoy vas por ${streak.current}`}</span>
-          </div>
-
-          <div class="stat-tile stat-tile--ring accent-limon">
-            <span class="stat-tile__label">Horario habitual</span>
-            <div class="stat-tile__row">
-              <strong class="stat-tile__value">21–22 h</strong>
-              ${dial(21, 22)}
-            </div>
-            <span class="stat-tile__detail">Cuando más leés</span>
-          </div>
-
-          <div class="stat-tile accent-rosa">
-            <span class="stat-tile__icon">${raw(Icon('clock'))}</span>
-            <span class="stat-tile__label">Sesión más larga</span>
-            <strong class="stat-tile__value">1 h 42 min</strong>
-            <span class="stat-tile__detail">Un domingo</span>
-          </div>
-
-          <div class="stat-tile stat-tile--days accent-lavanda">
-            <span class="stat-tile__icon">${raw(Icon('calendar'))}</span>
-            <span class="stat-tile__label">Días con lectura</span>
-            <strong class="stat-tile__value">${streak.doneThisWeek} <small>de 7</small></strong>
-            <span class="stat-tile__days" aria-hidden="true">${streak.week.map((d) => html`<i class="${d.done ? 'is-done' : d.frozen ? 'is-frozen' : d.today ? 'is-today' : ''}"></i>`)}</span>
-            <span class="stat-tile__detail">Esta semana</span>
-          </div>
+          ${weekChart(streak.last7)}
         </div>
-      </article>`;
-  }
 
-  function recommendationsCard(progress) {
-    const picks = LibraryService.recommendations(progress ? progress.book.id : null, 3, { exclude: ReadingService.finished().map((f) => f.bookId) });
-    const favs = LibraryService.favoriteBooks().length;
-    return html`
-      <section class="col-12" aria-labelledby="recs-title" data-tour="recs">
-        <div class="section-title">
-          <h2 id="recs-title">Para vos</h2>
-          <span>${progress ? `Según ${progress.book.title}${favs ? ' y tus favoritos' : ''}` : 'Elegidos por lectores similares'}</span>
+        <div class="stat-tile stat-tile--ring accent-menta">
+          <span class="stat-tile__label">Libros leídos</span>
+
+          <div class="stat-tile__row">
+            <strong class="stat-tile__value">${books}</strong>
+
+            <span class="stat-tile__ring-value">
+              ${booksPercent}%
+            </span>
+          </div>
+
+          <span class="stat-tile__detail">
+            ${finished
+              ? `${finished} en Bookfun · meta ${goal} este año`
+              : `Meta: ${goal} este año`}
+          </span>
         </div>
-        <div class="grid">
-          ${picks.map(
-            (book) => html`
-              <div class="col-4 col-md-12 rec">
-                ${BookCard(book, { favorite: LibraryService.isFavorite(book.id), compact: true })}
-                <p class="rec__reason">${raw(Icon('sparkle'))} ${book.reason}</p>
-              </div>`
-          )}
+
+        <div class="stat-tile accent-cielo">
+          <span class="stat-tile__icon">
+            ${raw(Icon("library"))}
+          </span>
+
+          <span class="stat-tile__label">
+            Páginas leídas
+          </span>
+
+          <strong class="stat-tile__value">
+            ${number(pages)}
+          </strong>
+
+          <span class="stat-tile__detail">
+            Acumuladas · ${number(streak.pagesInApp)} en la app
+          </span>
         </div>
-      </section>`;
+
+        <div class="stat-tile stat-tile--flame accent-durazno">
+          <span class="stat-tile__flame">
+            ${FlameDot({ mood: "lit" })}
+          </span>
+
+          <span class="stat-tile__label">
+            Mejor racha
+          </span>
+
+          <strong class="stat-tile__value">
+            ${streak.best} <small>días</small>
+          </strong>
+
+          <span class="stat-tile__detail">
+            ${streak.current >= streak.best && streak.current > 0
+              ? "¡La estás superando!"
+              : `Hoy vas por ${streak.current}`}
+          </span>
+        </div>
+
+        <div class="stat-tile stat-tile--ring accent-limon">
+          <span class="stat-tile__label">
+            Horario habitual
+          </span>
+
+          <div class="stat-tile__row">
+            <strong class="stat-tile__value">
+              21–22 h
+            </strong>
+
+            <span
+              class="stat-tile__time-indicator"
+              aria-hidden="true"
+            ></span>
+          </div>
+
+          <span class="stat-tile__detail">
+            Cuando más leés
+          </span>
+        </div>
+
+        <div class="stat-tile accent-rosa">
+          <span class="stat-tile__icon">
+            ${raw(Icon("clock"))}
+          </span>
+
+          <span class="stat-tile__label">
+            Sesión más larga
+          </span>
+
+          <strong class="stat-tile__value">
+            1 h 42 min
+          </strong>
+
+          <span class="stat-tile__detail">
+            Un domingo
+          </span>
+        </div>
+
+        <div class="stat-tile stat-tile--days accent-lavanda">
+          <span class="stat-tile__icon">
+            ${raw(Icon("calendar"))}
+          </span>
+
+          <span class="stat-tile__label">
+            Días con lectura
+          </span>
+
+          <strong class="stat-tile__value">
+            ${streak.doneThisWeek} <small>de 7</small>
+          </strong>
+
+          <span class="stat-tile__days" aria-hidden="true">
+            ${streak.week.map(
+              (d) =>
+                html`<i
+                  class="${d.done
+                    ? "is-done"
+                    : d.frozen
+                      ? "is-frozen"
+                      : d.today
+                        ? "is-today"
+                        : ""}"
+                ></i>`,
+            )}
+          </span>
+
+          <span class="stat-tile__detail">
+            Esta semana
+          </span>
+        </div>
+      </div>
+    </article>`;
   }
 
   function render() {
@@ -9096,53 +9448,112 @@ main,
 
     const content = html`
       ${header(user)}
+
       <section aria-labelledby="activity-title">
         <div class="section-title">
           <h2 id="activity-title">Tu actividad de lectura</h2>
           <span>Resumen de hoy</span>
         </div>
+
         <div class="grid dashboard-grid">
           ${currentReadingCard(progress)}
           ${streakCard()}
           ${statsCard()}
-          ${recommendationsCard(progress)}
         </div>
-      </section>`;
+      </section>
+    `;
 
-    return AppShell({ active: ROUTES.DASHBOARD, className: 'dashboard', content });
+    return AppShell({
+      active: ROUTES.DASHBOARD,
+      className: "dashboard",
+      content,
+    });
   }
 
-  /** Pasos del tutorial, sobre la interfaz real. */
   function tourSteps() {
-    const mobile = window.matchMedia('(max-width: 960px)').matches;
-    const nav = (route) => (mobile ? `[data-tour-tab="nav-${route}"]` : `[data-tour="nav-${route}"]`);
+    const mobile = window.matchMedia("(max-width: 960px)").matches;
+
+    const nav = (route) =>
+      mobile
+        ? `[data-tour-tab="nav-${route}"]`
+        : `[data-tour="nav-${route}"]`;
+
     return [
-      { target: '[data-tour="current"]', title: 'Tu lectura, siempre a mano', text: 'Acá ves el libro que estás leyendo, en qué capítulo vas y cuánto te falta. El botón grande te lleva a la página exacta donde dejaste.', placement: 'bottom' },
-      { target: '[data-tour="streak"]', title: 'La racha y su protector', text: 'Cada día que leés, la llama sigue encendida. Si un día se te pasa, el protector la congela en vez de apagarla: la ves de hielo hasta que volvés a leer.', placement: 'bottom' },
-      { target: '[data-tour="stats"]', title: 'Tus hábitos en números', text: 'Páginas por día, libros del año, tu horario habitual. Lo justo para entenderte de un vistazo, sin planillas.', placement: 'top' },
-      { target: nav(ROUTES.CATALOG), title: 'Explorá el catálogo', text: 'Dieciocho clásicos completos para leer ya, y un buscador para traer cualquier otro libro desde la web.', placement: mobile ? 'top' : 'right' },
-      { target: nav(ROUTES.READING), title: 'Mi lectura', text: 'Tu espacio para leer: avanzás con las flechas, el progreso se guarda solo y tenés herramientas al costado.', placement: mobile ? 'top' : 'right' },
-      { target: nav(ROUTES.PROFILE), title: 'Tu perfil', text: 'Tocando tu nombre entrás al perfil: foto, tema claro u oscuro, libros terminados y favoritos.', placement: mobile ? 'bottom' : 'top' },
+      {
+        target: '[data-tour="current"]',
+        title: "Tu lectura, siempre a mano",
+        text: "Acá ves el libro que estás leyendo, en qué capítulo vas y cuánto te falta. El botón grande te lleva a la página exacta donde dejaste.",
+        placement: "bottom",
+      },
+      {
+        target: '[data-tour="streak"]',
+        title: "La racha y su protector",
+        text: "Cada día que leés, la llama sigue encendida. Si un día se te pasa, el protector la congela en vez de apagarla: la ves de hielo hasta que volvés a leer.",
+        placement: "bottom",
+      },
+      {
+        target: '[data-tour="stats"]',
+        title: "Tus hábitos en números",
+        text: "Páginas por día, libros del año, tu horario habitual. Lo justo para entenderte de un vistazo, sin planillas.",
+        placement: "top",
+      },
+      {
+        target: nav(ROUTES.HOME),
+        title: "Inicio y catálogo",
+        text: "Tu punto de partida para explorar el catálogo completo de obras y buscar títulos nuevos.",
+        placement: mobile ? "top" : "right",
+      },
+      {
+        target: nav(ROUTES.READING),
+        title: "Mi lectura",
+        text: "Tu espacio para leer: avanzás con las flechas, el progreso se guarda solo y tenés herramientas al costado.",
+        placement: mobile ? "top" : "right",
+      },
+      {
+        target: nav(ROUTES.PROFILE),
+        title: "Tu perfil",
+        text: "Tocando tu nombre entrás al perfil: foto, tema claro u oscuro, libros terminados y favoritos.",
+        placement: mobile ? "bottom" : "top",
+      },
     ];
   }
 
   function mount() {
-    Tour.maybeStart('dashboard', tourSteps);
-    // Si el índice de capítulos del libro actual se resuelve mientras miramos el panel, se actualiza el chip.
+    Tour.maybeStart("dashboard", tourSteps);
+
     if (unsubscribeIndex) unsubscribeIndex();
+
     unsubscribeIndex = TextService.onIndex((book) => {
       const progress = ReadingService.getProgress();
-      if (progress && progress.book.id === book.id && BookFun.router.current() && BookFun.router.current().id === 'dashboard') BookFun.router.refresh();
+
+      if (
+        progress &&
+        progress.book.id === book.id &&
+        BookFun.router.current() &&
+        BookFun.router.current().id === "dashboard"
+      ) {
+        BookFun.router.refresh();
+      }
     });
   }
 
   function unmount() {
     Tour.cancelPending();
+
     if (unsubscribeIndex) unsubscribeIndex();
+
     unsubscribeIndex = null;
   }
 
-  BookFun.screens.DashboardScreen = { id: 'dashboard', title: 'Dashboard', requiresAuth: true, render, mount, unmount, tourSteps };
+  BookFun.screens.DashboardScreen = {
+    id: "dashboard",
+    title: "Dashboard",
+    requiresAuth: true,
+    render,
+    mount,
+    unmount,
+    tourSteps,
+  };
 })(window.BookFun);
 
 </script>
@@ -9847,292 +10258,6 @@ main,
 
 </script>
   <script>
-/* src/screens/CatalogScreen.js */
-/**
- * BOOKFUN · Explorar libros (pantalla de apoyo)
- * Tarea: buscar, filtrar y elegir qué leer. Si el título no está en el catálogo,
- * se busca en la web (Open Library + Wikisource) y se suma a la biblioteca.
- * Grilla 12 col: filtros 6 + 3 + 3 · tarjetas 4 × 3 (3 × 4 en notebook, 2 × 6 en tablet, 1 en móvil).
- * El estado de filtros se conserva mientras dura la sesión.
- */
-(function (BookFun) {
-  'use strict';
-
-  const { html, raw, $, $$ } = BookFun.utils.dom;
-  const { ROUTES } = BookFun.config;
-  const { Icon, AppShell, BookCard, BookCover, Toast, Tour } = BookFun.components;
-  const { LibraryService, WebService } = BookFun.services;
-
-  const filters = { query: '', genre: 'all', sort: 'recommended' };
-  const web = { query: '', status: 'idle', results: [], failed: [], adding: new Set() }; // idle | loading | done | error
-
-  const SORTS = [
-    { id: 'recommended', label: 'Más recomendados' },
-    { id: 'title', label: 'Título A–Z' },
-    { id: 'author', label: 'Autor A–Z' },
-    { id: 'pages', label: 'Más cortos primero' },
-    { id: 'recent', label: 'Agregados recientemente' },
-  ];
-
-  function results() {
-    const books = LibraryService.search(filters);
-    if (!books.length) {
-      return html`
-        <div class="col-12 empty">
-          <span class="empty__icon">${raw(Icon('search'))}</span>
-          <h3>No está en tu biblioteca</h3>
-          <p>${web.status === 'done' ? 'Arriba están los resultados de la web.' : `Probá con otra palabra, quitá el filtro de género o buscá «${filters.query}» en la web.`}</p>
-          <div class="empty__actions">
-            ${filters.query.trim().length >= 2 && web.status === 'idle' ? html`<button type="button" class="btn btn--primary" data-web-search>${raw(Icon('globe'))} Buscar en la web</button>` : ''}
-            <button type="button" class="btn btn--secondary" data-clear-filters>Limpiar filtros</button>
-          </div>
-        </div>`;
-    }
-    return books.map(
-      (book) => html`<div class="col-3 col-lg-4 col-md-6 col-sm-12">${BookCard(book, { favorite: LibraryService.isFavorite(book.id) })}</div>`
-    );
-  }
-
-  function countLabel() {
-    const n = LibraryService.search(filters).length;
-    const total = LibraryService.all().length;
-    return n === total ? `${total} libros` : `${n} de ${total} libros`;
-  }
-
-  /* ---------- Buscador de la web ---------- */
-
-  function webResultCard(result) {
-    const added = LibraryService.byId(result.existingId || result.id);
-    const adding = web.adding.has(result.id);
-    const fake = { ...result, accent: 'lavanda', pages: result.pages || 0 };
-    return html`
-      <article class="web-result accent-${added ? added.accent : 'lavanda'}" data-web-result="${result.id}">
-        <div class="web-result__cover">${BookCover(fake, { size: 'sm' })}</div>
-        <div class="web-result__body">
-          <h3 class="web-result__title">${result.title}</h3>
-          <p class="web-result__meta">${[result.author, result.year, result.pages ? `${result.pages} págs.` : ''].filter(Boolean).join(' · ') || 'Obra en Wikisource'}</p>
-          <p class="web-result__flags">
-            ${result.wikisource
-              ? html`<span class="source-badge source-badge--full">${raw(Icon('library'))} Texto íntegro en Wikisource</span>`
-              : html`<span class="source-badge source-badge--preview">${raw(Icon('info'))} Vista previa (derechos vigentes)</span>`}
-            ${(result.tags || []).slice(0, 2).map((t) => html`<span class="tag">${t}</span>`)}
-          </p>
-        </div>
-        <div class="web-result__actions">
-          ${added
-            ? html`<a class="btn btn--soft btn--sm" href="#${ROUTES.BOOK}/${added.id}">${raw(Icon('check'))} ${added.web ? 'En tu biblioteca' : 'En el catálogo'}</a>`
-            : html`<button type="button" class="btn btn--primary btn--sm" data-web-add="${result.id}" ${adding ? raw('disabled') : ''}>${raw(Icon('plus'))} ${adding ? 'Agregando…' : 'Agregar'}</button>`}
-        </div>
-      </article>`;
-  }
-
-  function webPanel() {
-    const q = filters.query.trim();
-    if (web.status === 'idle') {
-      if (q.length < 2) return '';
-      return html`
-        <div class="web-panel web-panel--cta" data-tour="web">
-          <div class="web-panel__lead">
-            <span class="web-panel__icon">${raw(Icon('globe'))}</span>
-            <div>
-              <strong>¿Buscás otro libro?</strong>
-              <span>Buscamos «${q}» en Open Library y Wikisource. Si la obra es de dominio público, la leés completa acá mismo.</span>
-            </div>
-          </div>
-          <button type="button" class="btn btn--primary" data-web-search>${raw(Icon('search'))} Buscar en la web</button>
-        </div>`;
-    }
-    if (web.status === 'loading') {
-      return html`
-        <div class="web-panel" aria-busy="true" data-tour="web">
-          <div class="web-panel__lead">
-            <span class="web-panel__icon web-panel__icon--spin">${raw(Icon('refresh'))}</span>
-            <div><strong>Buscando «${web.query}» en la web…</strong><span>Open Library (portadas y datos) y Wikisource (texto completo).</span></div>
-          </div>
-        </div>`;
-    }
-    if (web.status === 'error') {
-      return html`
-        <div class="web-panel web-panel--error" data-tour="web">
-          <div class="web-panel__lead">
-            <span class="web-panel__icon">${raw(Icon('info'))}</span>
-            <div><strong>No pudimos consultar la web</strong><span>Revisá la conexión e intentá otra vez.</span></div>
-          </div>
-          <button type="button" class="btn btn--secondary" data-web-search>${raw(Icon('refresh'))} Reintentar</button>
-        </div>`;
-    }
-    const full = web.results.filter((r) => r.wikisource).length;
-    return html`
-      <section class="web-panel web-panel--results" aria-labelledby="web-title" data-tour="web">
-        <div class="section-title">
-          <h2 id="web-title">${raw(Icon('globe'))} En la web: «${web.query}» <span class="chip">${web.results.length}</span></h2>
-          <span>${full ? `${full} con texto íntegro` : 'Sin texto íntegro: vista previa'}${web.failed.length ? ` · sin respuesta de ${web.failed.join(' y ')}` : ''}</span>
-        </div>
-        ${web.results.length
-          ? html`<div class="web-results">${web.results.map(webResultCard)}</div>`
-          : html`<p class="muted text-sm">No encontramos resultados en castellano para esa búsqueda.</p>`}
-        <p class="web-panel__note">${raw(Icon('info'))} Datos y portadas: Open Library. Texto íntegro: Wikisource (dominio público). Las obras con derechos vigentes se muestran como vista previa.</p>
-      </section>`;
-  }
-
-  function render() {
-    const content = html`
-      <header class="page-header">
-        <div>
-          <div class="eyebrow">Explorá Bookfun</div>
-          <h1 class="page-header__title">Elegí tu próxima historia</h1>
-          <p class="page-header__subtitle">Buscá por título, autor o tema, filtrá por género y empezá a leer. Si no está, lo traemos de la web.</p>
-        </div>
-        <span class="chip" data-count>${countLabel()}</span>
-      </header>
-
-      <form class="grid catalog-filters" data-filters role="search" aria-label="Filtros del catálogo">
-        <div class="field col-6 col-md-12" data-tour="search">
-          <label class="sr-only" for="catalog-search">Buscar</label>
-          <div class="field__control">
-            ${raw(Icon('search'))}
-            <input class="input" id="catalog-search" type="search" placeholder="Buscar por título, autor o tema… (Enter busca en la web)" value="${filters.query}" autocomplete="off" />
-          </div>
-        </div>
-        <div class="field col-3 col-md-6" data-tour="genre">
-          <label class="sr-only" for="catalog-genre">Género</label>
-          <div class="select-wrap">
-            <select class="input" id="catalog-genre">
-              ${BookFun.data.GENRES.map((g) => html`<option value="${g.id}" ${g.id === filters.genre ? raw('selected') : ''}>${g.label}</option>`)}
-            </select>
-          </div>
-        </div>
-        <div class="field col-3 col-md-6">
-          <label class="sr-only" for="catalog-sort">Ordenar</label>
-          <div class="select-wrap">
-            <select class="input" id="catalog-sort">
-              ${SORTS.map((s) => html`<option value="${s.id}" ${s.id === filters.sort ? raw('selected') : ''}>${s.label}</option>`)}
-            </select>
-          </div>
-        </div>
-      </form>
-
-      <div data-web-panel>${webPanel()}</div>
-      <div class="grid catalog-grid" data-results aria-live="polite">${results()}</div>`;
-
-    return AppShell({ active: ROUTES.CATALOG, className: 'catalog', content });
-  }
-
-  function repaint(root) {
-    $('[data-results]', root).innerHTML = String(results());
-    $('[data-count]', root).textContent = countLabel();
-    repaintWeb(root);
-    bindResults(root);
-  }
-
-  function repaintWeb(root) {
-    const panel = $('[data-web-panel]', root);
-    if (!panel) return;
-    panel.innerHTML = String(webPanel());
-    $$('[data-web-search]', panel).forEach((b) => b.addEventListener('click', () => searchWeb(root)));
-    $$('[data-web-add]', panel).forEach((b) => b.addEventListener('click', () => addFromWeb(root, b.dataset.webAdd)));
-  }
-
-  function searchWeb(root) {
-    const q = filters.query.trim();
-    if (q.length < 2) {
-      Toast.show('Escribí al menos dos letras para buscar en la web.', { type: 'info' });
-      return;
-    }
-    web.query = q;
-    web.status = 'loading';
-    repaintWeb(root);
-    WebService.search(q)
-      .then(({ results: list, failed }) => {
-        if (web.query !== q) return;
-        web.results = list;
-        web.failed = failed;
-        web.status = failed.length === 2 ? 'error' : 'done';
-        repaintWeb(root);
-      })
-      .catch(() => {
-        web.status = 'error';
-        repaintWeb(root);
-      });
-  }
-
-  function addFromWeb(root, id) {
-    const result = web.results.find((r) => r.id === id);
-    if (!result) return;
-    web.adding.add(id);
-    repaintWeb(root);
-    WebService.add(result)
-      .then((book) => {
-        web.adding.delete(id);
-        Toast.show(`${book.title} ya está en tu biblioteca.${book.source ? ' Se lee completo.' : ''}`);
-        BookFun.router.navigate(`${ROUTES.BOOK}/${book.id}`);
-      })
-      .catch(() => {
-        web.adding.delete(id);
-        Toast.show('No pudimos agregar ese libro. Probá de nuevo.', { type: 'error' });
-        repaintWeb(root);
-      });
-  }
-
-  function bindResults(root) {
-    const clear = $('[data-clear-filters]', root);
-    if (clear) {
-      clear.addEventListener('click', () => {
-        filters.query = '';
-        filters.genre = 'all';
-        filters.sort = 'recommended';
-        web.status = 'idle';
-        $('#catalog-search', root).value = '';
-        $('#catalog-genre', root).value = 'all';
-        $('#catalog-sort', root).value = 'recommended';
-        repaint(root);
-      });
-    }
-    $$('[data-results] [data-web-search]', root).forEach((b) => b.addEventListener('click', () => searchWeb(root)));
-  }
-
-  function tourSteps() {
-    return [
-      { target: '[data-tour="search"]', title: 'Buscá lo que quieras', text: 'Título, autor o tema. Con Enter, la misma búsqueda sale a la web: Open Library para datos y portadas, Wikisource para el texto completo.', placement: 'bottom' },
-      { target: '[data-tour="genre"]', title: 'Filtrá por género', text: 'Aventura, misterio, romance, clásicos… El contador de arriba te dice cuántos quedan.', placement: 'bottom' },
-      { target: '[data-results] .book-card__fav', title: 'Guardá favoritos', text: 'El corazón guarda el libro en tu perfil y mejora las recomendaciones del panel.', placement: 'bottom' },
-      { target: '[data-results] .book-card .btn', title: 'Entrá al detalle', text: 'Ahí está la sinopsis, los personajes y el botón para empezar a leer.', placement: 'top' },
-    ];
-  }
-
-  function mount(root) {
-    const form = $('[data-filters]', root);
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      searchWeb(root);
-    });
-    $('#catalog-search', root).addEventListener('input', (e) => {
-      filters.query = e.target.value;
-      if (web.status !== 'idle' && filters.query.trim() !== web.query) web.status = 'idle';
-      repaint(root);
-    });
-    $('#catalog-genre', root).addEventListener('change', (e) => {
-      filters.genre = e.target.value;
-      repaint(root);
-    });
-    $('#catalog-sort', root).addEventListener('change', (e) => {
-      filters.sort = e.target.value;
-      repaint(root);
-    });
-    repaintWeb(root);
-    bindResults(root);
-    Tour.maybeStart('catalog', tourSteps);
-  }
-
-  function unmount() {
-    Tour.cancelPending();
-  }
-
-  BookFun.screens.CatalogScreen = { id: 'catalog', title: 'Explorar libros', requiresAuth: true, render, mount, unmount, tourSteps };
-})(window.BookFun);
-
-</script>
-  <script>
 /* src/screens/BookDetailScreen.js */
 /**
  * BOOKFUN · Detalle del libro (pantalla de apoyo)
@@ -10795,7 +10920,7 @@ main,
   const { ROUTES } = BookFun.config;
   const { ThemeService, LibraryService } = BookFun.services;
   const { ThemeToggle, Toast, Intro } = BookFun.components;
-  const { HomeScreen, AuthScreen, DashboardScreen, ReadingScreen, CatalogScreen, BookDetailScreen, ProfileScreen } = BookFun.screens;
+  const { HomeScreen, AuthScreen, DashboardScreen, ReadingScreen, BookDetailScreen, ProfileScreen } = BookFun.screens;
 
   ThemeService.init();
 
@@ -10809,7 +10934,6 @@ main,
         [ROUTES.AUTH]: AuthScreen,
         [ROUTES.DASHBOARD]: DashboardScreen,
         [ROUTES.READING]: ReadingScreen,
-        [ROUTES.CATALOG]: CatalogScreen,
         [ROUTES.BOOK]: BookDetailScreen,
         [ROUTES.PROFILE]: ProfileScreen,
       },
