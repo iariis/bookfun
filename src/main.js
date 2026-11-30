@@ -14,7 +14,7 @@
   const { ROUTES } = BookFun.config;
   const { ThemeService, LibraryService } = BookFun.services;
   const { ThemeToggle, Toast, Intro } = BookFun.components;
-  const { HomeScreen, AuthScreen, DashboardScreen, ReadingScreen, CatalogScreen, BookDetailScreen, ProfileScreen } = BookFun.screens;
+  const { HomeScreen, AuthScreen, DashboardScreen, ReadingScreen, BookDetailScreen, ProfileScreen } = BookFun.screens;
 
   ThemeService.init();
 
@@ -28,7 +28,6 @@
         [ROUTES.AUTH]: AuthScreen,
         [ROUTES.DASHBOARD]: DashboardScreen,
         [ROUTES.READING]: ReadingScreen,
-        [ROUTES.CATALOG]: CatalogScreen,
         [ROUTES.BOOK]: BookDetailScreen,
         [ROUTES.PROFILE]: ProfileScreen,
       },
