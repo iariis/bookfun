@@ -1,19 +1,25 @@
 /**
- * BOOKFUN · Pantalla 1: Inicio (acceso y bienvenida)
- *
- * Guía: propuesta de valor clara · navegación directa · equilibrio texto/imagen · CTA evidente.
- * Grilla: hero en 7 + 5 columnas; "cómo funciona" en 5 + 7; destacados en 4 × 3.
- * Una sola acción principal: "Comenzar a leer" (→ Acceso) o, si ya hay sesión,
- * "Continuar leyendo" (→ Dashboard). "Ingresar" en la barra lleva al mismo lugar.
+- BOOKFUN · Pantalla 1: Inicio (acceso, bienvenida y catálogo completo)
  */
 (function (BookFun) {
   'use strict';
 
-  const { html, raw } = BookFun.utils.dom;
+  const { html, raw, $, $$ } = BookFun.utils.dom;
   const { ROUTES, APP } = BookFun.config;
-  const { Icon, Logo, BookCover, ThemeToggle, Flame, FlameDot } = BookFun.components;
+  const { Icon, Logo, BookCover, ThemeToggle, Flame, FlameDot, BookCard } = BookFun.components;
   const { AuthService, ReadingService, LibraryService, StreakService } = BookFun.services;
   const { number } = BookFun.utils.format;
+
+  // Estado local para los filtros del catálogo incrustado en el inicio
+  const catalogState = { query: '', genre: 'all', sort: 'recommended' };
+
+  const SORTS = [
+    { id: 'recommended', label: 'Más recomendados' },
+    { id: 'title', label: 'Título A–Z' },
+    { id: 'author', label: 'Autor A–Z' },
+    { id: 'pages', label: 'Más cortos primero' },
+    { id: 'recent', label: 'Agregados recientemente' },
+  ];
 
   function featureRows(totals) {
     return [
@@ -54,12 +60,35 @@
     ];
   }
 
+  function catalogResultsMarkup(user) {
+    const books = LibraryService.search(catalogState);
+    if (!books.length) {
+      return html`
+        <div class="col-12 empty">
+          <span class="empty__icon">${raw(Icon('search'))}</span>
+          <h3>No encontramos libros</h3>
+          <p>Probá con otra palabra o limpiá los filtros seleccionados.</p>
+          <div class="empty__actions">
+            <button type="button" class="btn btn--secondary" data-clear-filters>Limpiar filtros</button>
+          </div>
+        </div>`;
+    }
+    return books.map(
+      (book) => html`<div class="col-3 col-lg-4 col-md-6 col-sm-12">${BookCard(book, { favorite: LibraryService.isFavorite(book.id) })}</div>`
+    );
+  }
+
+  function countLabel() {
+    const n = LibraryService.search(catalogState).length;
+    const total = LibraryService.all().length;
+    return n === total ? `${total} libros` : `${n} de ${total} libros`;
+  }
+
   function render() {
     const user = AuthService.currentUser();
     const progress = ReadingService.getProgress();
     const totals = LibraryService.totals();
     const streak = StreakService.getState();
-    const featured = LibraryService.search({ sort: 'recommended' }).filter((b) => !b.web).slice(0, 4);
     const hero = progress ? progress.book : LibraryService.byId(BookFun.data.DEFAULT_BOOK_ID);
     const behind = LibraryService.catalog().filter((b) => b.id !== hero.id).slice(0, 2);
     const ctaHref = user ? `#${ROUTES.DASHBOARD}` : `#${ROUTES.AUTH}`;
@@ -122,7 +151,7 @@
             <div class="how__intro col-5 col-lg-12">
               <p class="eyebrow">Cómo funciona</p>
               <h2 id="how-title" class="how__title">Leer de verdad, <em>no un resumen.</em></h2>
-              <p class="how__lead">Las obras del catálogo son de dominio público y se leen completas dentro de la app. Y si buscás otro título, podés traerlo desde la web.</p>
+              <p class="how__lead">Las obras del catálogo son de dominio público y se leen completas dentro de la app.</p>
               <dl class="how__totals">
                 <div><dt>${totals.books}</dt><dd>obras completas</dd></div>
                 <div><dt>${number(totals.pages)}</dt><dd>páginas para leer</dd></div>
@@ -145,20 +174,44 @@
             </div>
           </section>
 
-          <section class="home__featured" aria-labelledby="featured-title">
-            <div class="section-title">
-              <h2 id="featured-title">Historias para empezar hoy</h2>
-              <a href="${user ? '#' + ROUTES.CATALOG : '#' + ROUTES.AUTH}" class="text-sm">Ver todo el catálogo →</a>
+          <!-- Catálogo completo integrado en el Inicio -->
+          <section class="home__catalog" aria-labelledby="catalog-section-title" style="margin-top: var(--space-16);">
+            <div class="section-title" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-6);">
+              <div>
+                <p class="eyebrow">Biblioteca</p>
+                <h2 id="catalog-section-title">Catálogo completo de libros</h2>
+              </div>
+              <span class="chip" data-catalog-count>${countLabel()}</span>
             </div>
-            <div class="grid">
-              ${featured.map(
-                (book) => html`
-                  <a class="featured col-3 col-md-6 accent-${book.accent}" href="${user ? '#' + ROUTES.BOOK + '/' + book.id : '#' + ROUTES.AUTH}">
-                    <div class="cover-stage">${BookCover(book, { size: 'md' })}</div>
-                    <strong class="text-editorial">${book.title}</strong>
-                    <span>${book.author} · ${book.year}</span>
-                  </a>`
-              )}
+
+            <form class="grid catalog-filters" data-home-filters role="search" aria-label="Filtros del catálogo" style="margin-bottom: var(--space-6);">
+              <div class="field col-6 col-md-12">
+                <label class="sr-only" for="home-catalog-search">Buscar</label>
+                <div class="field__control">
+                  ${raw(Icon('search'))}
+                  <input class="input" id="home-catalog-search" type="search" placeholder="Buscar por título, autor o tema…" value="${catalogState.query}" autocomplete="off" />
+                </div>
+              </div>
+              <div class="field col-3 col-md-6">
+                <label class="sr-only" for="home-catalog-genre">Género</label>
+                <div class="select-wrap">
+                  <select class="input" id="home-catalog-genre">
+                    ${BookFun.data.GENRES.map((g) => html`<option value="${g.id}" ${g.id === catalogState.genre ? raw('selected') : ''}>${g.label}</option>`)}
+                  </select>
+                </div>
+              </div>
+              <div class="field col-3 col-md-6">
+                <label class="sr-only" for="home-catalog-sort">Ordenar</label>
+                <div class="select-wrap">
+                  <select class="input" id="home-catalog-sort">
+                    ${SORTS.map((s) => html`<option value="${s.id}" ${s.id === catalogState.sort ? raw('selected') : ''}>${s.label}</option>`)}
+                  </select>
+                </div>
+              </div>
+            </form>
+
+            <div class="grid catalog-grid" data-catalog-results aria-live="polite">
+              ${catalogResultsMarkup(user)}
             </div>
           </section>
         </div>
@@ -171,5 +224,62 @@
       </section>`;
   }
 
-  BookFun.screens.HomeScreen = { id: 'home', title: 'Inicio', render };
+  function repaintCatalog(root) {
+    const resultsContainer = $('[data-catalog-results]', root);
+    const countContainer = $('[data-catalog-count]', root);
+    const user = AuthService.currentUser();
+    if (resultsContainer) resultsContainer.innerHTML = String(catalogResultsMarkup(user));
+    if (countContainer) countContainer.textContent = countLabel();
+    bindCatalogEvents(root);
+  }
+
+  function bindCatalogEvents(root) {
+    const clearBtn = $('[data-clear-filters]', root);
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        catalogState.query = '';
+        catalogState.genre = 'all';
+        catalogState.sort = 'recommended';
+        const searchInput = $('#home-catalog-search', root);
+        const genreSelect = $('#home-catalog-genre', root);
+        const sortSelect = $('#home-catalog-sort', root);
+        if (searchInput) searchInput.value = '';
+        if (genreSelect) genreSelect.value = 'all';
+        if (sortSelect) sortSelect.value = 'recommended';
+        repaintCatalog(root);
+      });
+    }
+  }
+
+  function mount(root) {
+    const searchInput = $('#home-catalog-search', root);
+    const genreSelect = $('#home-catalog-genre', root);
+    const sortSelect = $('#home-catalog-sort', root);
+    const form = $('[data-home-filters]', root);
+
+    if (form) {
+      form.addEventListener('submit', (e) => e.preventDefault());
+    }
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        catalogState.query = e.target.value;
+        repaintCatalog(root);
+      });
+    }
+    if (genreSelect) {
+      genreSelect.addEventListener('change', (e) => {
+        catalogState.genre = e.target.value;
+        repaintCatalog(root);
+      });
+    }
+    if (sortSelect) {
+      sortSelect.addEventListener('change', (e) => {
+        catalogState.sort = e.target.value;
+        repaintCatalog(root);
+      });
+    }
+    bindCatalogEvents(root);
+  }
+
+  BookFun.screens.HomeScreen = { id: 'home', title: 'Inicio', render, mount };
 })(window.BookFun);
